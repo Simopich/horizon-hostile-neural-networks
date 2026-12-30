@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "hostile_neural_networks:item/data_model_creeper"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ORO",
+    "RGR",
+    "OAO"
+  ],
+  "key": {
+    "O": "minecraft:obsidian",
+    "R": "minecraft:redstone",
+    "G": "minecraft:glass_pane",
+    "A": "minecraft:amethyst_shard"
+  },
+  "result": {
+    "id": "hostile_neural_networks:deep_learner",
+    "count": 1
+  }
+}

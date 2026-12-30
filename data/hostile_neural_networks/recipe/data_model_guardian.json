@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "hostile_neural_networks:blank_data_model",
+    "minecraft:prismarine_shard"
+  ],
+  "result": {
+    "id": "hostile_neural_networks:data_model_guardian",
+    "count": 1
+  }
+}

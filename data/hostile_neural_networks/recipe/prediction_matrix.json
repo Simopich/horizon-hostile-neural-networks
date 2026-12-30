@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IG ",
+    "GCG",
+    " GI"
+  ],
+  "key": {
+    "I": "minecraft:iron_nugget",
+    "G": "minecraft:glass_pane",
+    "C": "minecraft:clay_ball"
+  },
+  "result": {
+    "id": "hostile_neural_networks:prediction_matrix",
+    "count": 16
+  }
+}

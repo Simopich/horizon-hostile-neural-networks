@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "OGO",
+    "DCD",
+    "ORO"
+  ],
+  "key": {
+    "O": "minecraft:obsidian",
+    "G": "minecraft:gold_ingot",
+    "D": "minecraft:diamond",
+    "C": "minecraft:crafting_table",
+    "R": "minecraft:redstone_block"
+  },
+  "result": {
+    "id": "hostile_neural_networks:loot_fabricator",
+    "count": 1
+  }
+}

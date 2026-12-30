@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "hostile_neural_networks:blank_data_model",
+    "minecraft:ghast_tear"
+  ],
+  "result": {
+    "id": "hostile_neural_networks:data_model_ghast",
+    "count": 1
+  }
+}

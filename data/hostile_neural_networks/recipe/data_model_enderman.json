@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "hostile_neural_networks:blank_data_model",
+    "minecraft:ender_pearl"
+  ],
+  "result": {
+    "id": "hostile_neural_networks:data_model_enderman",
+    "count": 1
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "hostile_neural_networks:block/simulation_chamber_side",
+    "north": "hostile_neural_networks:block/simulation_chamber_front",
+    "south": "hostile_neural_networks:block/simulation_chamber_side",
+    "east": "hostile_neural_networks:block/simulation_chamber_side",
+    "west": "hostile_neural_networks:block/simulation_chamber_side",
+    "up": "hostile_neural_networks:block/simulation_chamber_top",
+    "down": "hostile_neural_networks:block/simulation_chamber_bottom"
+  }
+}

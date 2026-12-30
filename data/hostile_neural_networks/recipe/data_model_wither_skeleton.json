@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "hostile_neural_networks:blank_data_model",
+    "minecraft:wither_skeleton_skull"
+  ],
+  "result": {
+    "id": "hostile_neural_networks:data_model_wither_skeleton",
+    "count": 1
+  }
+}

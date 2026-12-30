@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "hostile_neural_networks:block/loot_fabricator_side",
+    "north": "hostile_neural_networks:block/loot_fabricator_front",
+    "south": "hostile_neural_networks:block/loot_fabricator_side",
+    "east": "hostile_neural_networks:block/loot_fabricator_side",
+    "west": "hostile_neural_networks:block/loot_fabricator_side",
+    "up": "hostile_neural_networks:block/loot_fabricator_top",
+    "down": "hostile_neural_networks:block/loot_fabricator_bottom"
+  }
+}

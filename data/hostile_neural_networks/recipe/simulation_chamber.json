@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "OGO",
+    "ECE",
+    "LML"
+  ],
+  "key": {
+    "O": "minecraft:obsidian",
+    "G": "minecraft:glass_pane",
+    "E": "minecraft:ender_pearl",
+    "C": "minecraft:comparator",
+    "L": "minecraft:lapis_lazuli",
+    "M": "hostile_neural_networks:blank_data_model"
+  },
+  "result": {
+    "id": "hostile_neural_networks:simulation_chamber",
+    "count": 1
+  }
+}

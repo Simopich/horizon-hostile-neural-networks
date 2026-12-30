@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "hostile_neural_networks:blank_data_model",
+    "minecraft:nether_star"
+  ],
+  "result": {
+    "id": "hostile_neural_networks:data_model_wither",
+    "count": 1
+  }
+}
