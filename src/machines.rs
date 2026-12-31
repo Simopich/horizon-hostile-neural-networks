@@ -56,6 +56,30 @@ fn nbt_u64(nbt: &Compound, key: &str) -> u64 {
     }
 }
 
+fn write_open_waila_nbt(
+    nbt: &mut Compound,
+    label: &str,
+    progress: u32,
+    max_progress: u32,
+    color: &str,
+    lines: Vec<String>,
+) {
+    let mut ow = Compound::new();
+    if !lines.is_empty() {
+        ow.insert(
+            "lines".into(),
+            Tag::List(lines.into_iter().map(|s| Tag::String(s.as_str().into())).collect()),
+        );
+    }
+    let mut bar = Compound::new();
+    bar.insert("label".into(), Tag::String(label.into()));
+    bar.insert("value".into(), Tag::Int(progress.min(max_progress) as i32));
+    bar.insert("max".into(), Tag::Int(max_progress.max(1) as i32));
+    bar.insert("color".into(), Tag::String(color.into()));
+    ow.insert("bar".into(), Tag::Compound(bar));
+    nbt.insert("open_waila".into(), Tag::Compound(ow));
+}
+
 fn pull_neighbor_energy(host: &mut dyn ServerHost, entity: mod_api::BlockEntityRef, max_energy: u32) -> u32 {
     let Some(pos) = entity.position(host) else {
         return 0;
@@ -456,7 +480,31 @@ impl BlockEntityPart for SimulationChamberPart {
             energy_now
         };
 
+        let prev_progress = nbt_u32(&event.entity.nbt, NBT_PROGRESS);
+        let prev_model = event.entity.data[SIM_DATA_MODEL_IDX];
         event.entity.nbt.insert(NBT_PROGRESS.into(), Tag::Int(progress as i32));
+        if prev_progress != progress
+            || prev_model != model_idx_i32
+            || !event.entity.nbt.contains_key(&"open_waila".into())
+        {
+            let mut lines = Vec::new();
+            if model_idx_i32 >= 0
+                && let Some(mob) = mob_by_index(model_idx_i32 as usize)
+            {
+                let tier = ModelTier::from_index(tier_idx_i32);
+                lines.push(format!("Model: {} [{}]", mob.name, tier.name()));
+            } else {
+                lines.push("Model: None".to_owned());
+            }
+            write_open_waila_nbt(
+                &mut event.entity.nbt,
+                "Simulation",
+                progress,
+                SIMULATION_TICKS,
+                "#00D4FF",
+                lines,
+            );
+        }
         event.entity.data[SIM_DATA_ENERGY] = pack_energy_permille(final_energy);
         event.entity.data[SIM_DATA_PROGRESS] = progress as i32;
         event.entity.data[SIM_DATA_MODEL_IDX] = model_idx_i32;
@@ -713,7 +761,34 @@ impl BlockEntityPart for LootFabricatorPart {
             energy_now
         };
 
+        let prev_progress = nbt_u32(&event.entity.nbt, NBT_PROGRESS);
+        let prev_mob = event.entity.data[FAB_DATA_MOB_IDX];
+        let prev_sel = event.entity.data[FAB_DATA_SELECTED];
         event.entity.nbt.insert(NBT_PROGRESS.into(), Tag::Int(progress as i32));
+        if prev_progress != progress
+            || prev_mob != mob_idx_i32
+            || prev_sel != clamped_sel
+            || !event.entity.nbt.contains_key(&"open_waila".into())
+        {
+            let mut lines = Vec::new();
+            if mob_idx_i32 >= 0
+                && let Some(mob) = mob_by_index(mob_idx_i32 as usize)
+            {
+                let sel_idx = (clamped_sel.max(0) as usize).min(mob.loot.len().saturating_sub(1));
+                let opt = mob.loot[sel_idx];
+                lines.push(format!("Output: {}x {}", opt.count, opt.item_id));
+            } else {
+                lines.push("Output: None".to_owned());
+            }
+            write_open_waila_nbt(
+                &mut event.entity.nbt,
+                "Fabricating",
+                progress,
+                FABRICATION_TICKS,
+                "#C83CF0",
+                lines,
+            );
+        }
         event.entity.data[FAB_DATA_ENERGY] = pack_energy_permille(final_energy);
         event.entity.data[FAB_DATA_PROGRESS] = progress as i32;
         event.entity.data[FAB_DATA_MOB_IDX] = mob_idx_i32;
