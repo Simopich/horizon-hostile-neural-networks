@@ -1,6 +1,6 @@
 [package]
 name = "hostile_neural_networks"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2024"
 license = "MIT"
 description = "Original clean-room sandboxed WebAssembly Rust/Horizon port of Hostile Neural Networks: 14 mob data models, Deep Learner, Simulation Chamber, and Loot Fabricator."

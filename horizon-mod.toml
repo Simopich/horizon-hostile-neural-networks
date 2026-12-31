@@ -1,6 +1,6 @@
 id = "hostile_neural_networks"
 name = "Hostile Neural Networks"
-version = "0.1.1"
+version = "0.1.2"
 description = "Clean-room Hostile Neural Networks for Horizon: 14 mob data models, Deep Learner, FE-powered Simulation Chamber, and Loot Fabricator with dark-tech GUIs and output selectors."
 authors = ["Simopich"]
 license = "MIT"
@@ -9,5 +9,5 @@ side = "both"
 capabilities = ["registries"]
 
 [wasm]
-sha512 = "b9a2c7364da3c90e91dc493833a9695ad3bd4d633a3251c9a2bb368bff30de6f71b641684a12109b4155ab1a0cb8797654b4b2236508e4da7cde278a903f9889"
+sha512 = "235d82b6e30e04af500a8c931a85111ccd9c8ff25641fae62e347e138ba6f9a2dfc5d38e063c1f4e0ca2d549ba5f6c2511f6adff2e0fb5817b0bf3987d1906ec"
 toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"

@@ -443,14 +443,13 @@ pub fn inspect_model_stack(host: &dyn Host, stack: &ItemStack) -> Option<(usize,
     Some((idx, read_model_data(stack)))
 }
 
-/// Simple deterministic xorshift64 PRNG for accuracy rolls.
+/// Deterministic SplitMix64 PRNG for accuracy rolls (kept as `xorshift64` for minimal churn).
 pub fn xorshift64(state: &mut u64) -> u64 {
-    let mut x = if *state == 0 { 0x9E37_79B9_7F4A_7C15 } else { *state };
-    x ^= x << 13;
-    x ^= x >> 7;
-    x ^= x << 17;
-    *state = x;
-    x
+    *state = state.wrapping_add(0x9E37_79B9_7F4A_7C15);
+    let mut z = *state;
+    z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+    z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+    z ^ (z >> 31)
 }
 
 /// Roll whether a simulation of the given tier succeeds in producing a Mob Prediction.
@@ -471,5 +470,28 @@ pub fn consume_energy(cur: u32, cost: u32) -> Option<u32> {
         Some(cur - cost)
     } else {
         None
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn accuracy_rolls_well_distributed_for_small_seeds() {
+        let mut successes = 0usize;
+        let trials = 1000u64;
+        for seed in 0..trials {
+            let mut s = seed;
+            // Basic tier has 50% (500 permille) or similar mid-range accuracy.
+            if roll_prediction_success(ModelTier::Basic, &mut s) {
+                successes += 1;
+            }
+        }
+        let expected = ModelTier::Basic.accuracy_permille() as usize;
+        assert!(
+            successes.abs_diff(expected) < 80,
+            "expected ~{expected} successes out of {trials}, got {successes}"
+        );
     }
 }
